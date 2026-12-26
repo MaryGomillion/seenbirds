@@ -187,10 +187,6 @@
         <p id="activeRegionSubtitle" class="text-sm text-slate-600 mt-1">Click any horizontal bar to view its full profile, fun fact, range map, and custom photo options. Use the checkbox on the right to mark species as seen.</p>
       </div>
 
-      <!-- Status Filter (All | Unseen | Seen) & Reset Seen -->
-      <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
-        <div class="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-sm" role="group" aria-label="Filter seen status">
-          <button type="button" data-status-filter="all" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-forest-800 text-white">All</button>
       <!-- Status Filter (All | Unseen | Seen) -->
       <div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
         <div class="inline-flex rounded-xl bg-white border border-slate-200 p-1 shadow-sm" role="group" aria-label="Filter seen status">
@@ -2709,6 +2705,20 @@ Scarlet-rumped tanager, Ramphocelus passerinii LC
         searchInput.value = '';
         clearSearchBtn.classList.add('hidden');
         renderBirds();
+      });
+
+      // Status filter buttons (All | Unseen | Seen)
+      document.querySelectorAll('.status-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          statusFilter = btn.getAttribute('data-status-filter') || 'all';
+          document.querySelectorAll('.status-filter-btn').forEach(b => {
+            const isActive = b === btn;
+            b.classList.toggle('bg-forest-800', isActive);
+            b.classList.toggle('text-white', isActive);
+            b.classList.toggle('text-slate-600', !isActive);
+          });
+          renderBirds();
+        });
       });
 
       // Empty state reset button
